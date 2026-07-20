@@ -1,5 +1,5 @@
 {% set name = "slabdip" %}
-{% set version = "4.2.2" %}
+{% set version = "4.3.0" %}
 
 package:
   name: {{ name|lower }}
@@ -7,23 +7,25 @@ package:
 
 source:
   url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/slabdip-{{ version }}.tar.gz
-  sha256: 93ba2dd41a275b9eed5d8ce6f69ec4f6a63d244b369b14a8778790659922c107
+  sha256: 97657c8fec45e6f2da1ae3d6aa058fadb6b9659a0b57e59b6b51c9877c15e87a
 
 build:
   noarch: python
-  script: {{ PYTHON }} -m pip install . -vv
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
   number: 0
 
 requirements:
   host:
     - python {{ python_min }}
+    - setuptools >=61
     - pip
   run:
     - python >={{ python_min }}
     - pandas
     - numpy
-    - gplately >=0.4
+    - scipy
     - scikit-learn
+    - gplately >=1.0
 
 test:
   imports:
